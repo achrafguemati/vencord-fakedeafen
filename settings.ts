@@ -15,7 +15,7 @@ export default definePluginSettings({
     syncMute: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Mute your microphone while Fake Deafen is active and unmute it when disabled — works even outside voice channels",
+        description: "Mute your microphone while Fake Deafen is active. Turning the mic back on turns Fake Deafen off automatically. Works even outside voice channels",
     },
     showButton: {
         type: OptionType.BOOLEAN,

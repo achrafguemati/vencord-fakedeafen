@@ -23,6 +23,7 @@ Advanced: add `-NoInject` to skip injection, or `-VencordDir <path>` to use an e
 
 - Fake mute and fake deafen server-side — others see you muted/deafened, you still hear voice
 - Optional mic auto-mute: enabling Fake Deafen mutes your microphone, disabling it unmutes again
+- Turning your mic back on automatically turns Fake Deafen off, with a friendly toast
 - Mic sync works even outside voice channels and calls
 - Reapplies the voice-state patch after a gateway reconnect
 - Right-click the account panel button for a quick options menu
@@ -57,6 +58,7 @@ While active, the plugin patches the gateway socket (`voiceStateUpdate`, op 4) s
 ## Notes
 
 - The mic auto-mute option works anywhere — it toggles your Discord mic mute even when you are not in a voice channel.
+- While active, the mic stays muted. If you unmute it, Fake Deafen turns itself off first so your mic and fake deafen are never active together.
 - Changing "Mute my microphone while active" applies immediately, including from the settings modal.
 - If you were already muted before enabling Fake Deafen, disabling it leaves you muted (it only unmutes the mute it applied itself).
 

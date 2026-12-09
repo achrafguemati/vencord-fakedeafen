@@ -129,28 +129,43 @@ function fd_icon() {
     );
 }
 
-function toggleEnabled() {
-    enabled = !enabled;
+function disableFakeDeafen(toastText = "Fake Deafen disabled") {
+    enabled = false;
 
-    if (enabled) {
+    if (mutedByPlugin) {
+        setLocalMute(false);
         mutedByPlugin = false;
-
-        if (Settings.store.syncMute && !getMediaEngineStore()?.isMute()) {
-            setLocalMute(true);
-            mutedByPlugin = true;
-        }
-
-        refreshVoiceState(true);
-    } else {
-        if (mutedByPlugin) {
-            setLocalMute(false);
-            mutedByPlugin = false;
-        }
-
-        refreshVoiceState(false);
     }
 
-    showToast({ text: enabled ? "Fake Deafen enabled" : "Fake Deafen disabled" });
+    refreshVoiceState(false);
+    showToast({ text: toastText });
+}
+
+function toggleEnabled() {
+    if (enabled) {
+        disableFakeDeafen();
+        return;
+    }
+
+    enabled = true;
+    mutedByPlugin = false;
+
+    if (Settings.store.syncMute && !getMediaEngineStore()?.isMute()) {
+        setLocalMute(true);
+        mutedByPlugin = true;
+    }
+
+    refreshVoiceState(true);
+    showToast({ text: "Fake Deafen enabled" });
+}
+
+function onSelfMuteChanged() {
+    if (!enabled || !Settings.store.syncMute) return;
+    if (getMediaEngineStore()?.isMute()) return;
+
+    // The user turned the microphone back on. Leave fake deafen first so the
+    // mic and fake deafen are never active together.
+    disableFakeDeafen("Your microphone is on, so Fake Deafen was turned off");
 }
 
 function handleKeyDown(event: KeyboardEvent) {
@@ -235,12 +250,16 @@ const plugin = definePlugin({
     start() {
         patchSocket();
         FluxDispatcher.subscribe("CONNECTION_OPEN", patchSocket);
+        FluxDispatcher.subscribe("AUDIO_TOGGLE_SELF_MUTE", onSelfMuteChanged);
+        FluxDispatcher.subscribe("AUDIO_SET_SELF_MUTE", onSelfMuteChanged);
         SettingsStore.addChangeListener("plugins.FakeDeafen.syncMute", onSyncMuteChanged);
         window.addEventListener("keydown", handleKeyDown);
     },
 
     stop() {
         FluxDispatcher.unsubscribe("CONNECTION_OPEN", patchSocket);
+        FluxDispatcher.unsubscribe("AUDIO_TOGGLE_SELF_MUTE", onSelfMuteChanged);
+        FluxDispatcher.unsubscribe("AUDIO_SET_SELF_MUTE", onSelfMuteChanged);
         SettingsStore.removeChangeListener("plugins.FakeDeafen.syncMute", onSyncMuteChanged);
         unpatchSocket();
 
