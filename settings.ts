@@ -5,27 +5,27 @@ export default definePluginSettings({
     fakeMute: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "appears as muted to others when fake deafen is enabled",
+        description: "Appear muted to others while Fake Deafen is enabled",
     },
     fakeDeafen: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "appears as deafened to others when fake deafen is enabled",
+        description: "Appear deafened to others while Fake Deafen is enabled",
     },
     syncMute: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "mute your microphone while fake deafen is active, and unmute when it is disabled",
+        description: "Mute your microphone while Fake Deafen is active and unmute it when disabled — works even outside voice channels",
     },
     showButton: {
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true,
-        description: "show the fake deafen button in the account area",
+        description: "Show the FakeDeafen button in the account area",
     },
     enableKeybind: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "enable the keybind (ctrl+shift+q) to toggle fake deafen",
+        description: "Enable Ctrl+Shift+Q to toggle Fake Deafen",
     }
 });

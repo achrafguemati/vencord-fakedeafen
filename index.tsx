@@ -1,3 +1,4 @@
+import { SettingsStore } from "@api/Settings";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { openPluginModal } from "@components/settings";
 import definePlugin from "@utils/types";
@@ -11,6 +12,7 @@ const Button = findComponentByCodeLazy(".GREEN,positionKeyStemOverride:");
 
 let enabled = false;
 let originalSend: any;
+let patchedSend: any;
 let mutedByPlugin = false;
 
 function getMediaEngineStore() {
@@ -21,12 +23,53 @@ function setLocalMute(mute: boolean) {
     const MediaEngineStore = getMediaEngineStore();
     if (!MediaEngineStore || MediaEngineStore.isMute() === mute) return;
 
-    FluxDispatcher.dispatch({
-        type: "AUDIO_TOGGLE_SELF_MUTE",
-        context: "default",
-        syncRemote: true,
-        playSoundEffect: false
-    });
+    try {
+        FluxDispatcher.dispatch({
+            type: "AUDIO_TOGGLE_SELF_MUTE",
+            context: "default",
+            syncRemote: true,
+            playSoundEffect: false
+        });
+    } catch (error) {
+        console.error("[FakeDeafen] failed to toggle local mute:", error);
+    }
+}
+
+function onSyncMuteChanged() {
+    if (!enabled) return;
+
+    if (Settings.store.syncMute) {
+        if (!getMediaEngineStore()?.isMute()) {
+            setLocalMute(true);
+            mutedByPlugin = true;
+        }
+    } else if (mutedByPlugin) {
+        setLocalMute(false);
+        mutedByPlugin = false;
+    }
+}
+
+function patchSocket() {
+    const socket = findByProps("getSocket")?.getSocket();
+    if (!socket || socket.send === patchedSend) return;
+
+    originalSend = socket.send;
+    patchedSend = function (this: any, op: number, data: any, ...args: any[]) {
+        if (op === 4 && enabled && data) {
+            if (Settings.store.fakeMute) data.self_mute = true;
+            if (Settings.store.fakeDeafen) data.self_deaf = true;
+        }
+        return originalSend.apply(this, [op, data, ...args]);
+    };
+    socket.send = patchedSend;
+}
+
+function unpatchSocket() {
+    const socket = findByProps("getSocket")?.getSocket();
+    if (socket && patchedSend && socket.send === patchedSend) {
+        socket.send = originalSend;
+        patchedSend = undefined;
+    }
 }
 
 function refreshVoiceState(active: boolean) {
@@ -151,11 +194,7 @@ const FakeDeafenMenu = ErrorBoundary.wrap(() => (
             checked={Settings.store.syncMute}
             action={() => {
                 Settings.store.syncMute = !Settings.store.syncMute;
-
-                if (!Settings.store.syncMute && mutedByPlugin) {
-                    setLocalMute(false);
-                    mutedByPlugin = false;
-                }
+                onSyncMuteChanged();
             }}
         />
         <Menu.MenuItem
@@ -194,36 +233,16 @@ const plugin = definePlugin({
     settings: Settings,
 
     start() {
-        const wsModule = findByProps("getSocket");
-        if (!wsModule) {
-            console.error("[FakeDeafen] ws module not found");
-            return;
-        }
-        const socket = wsModule.getSocket();
-        if (!socket) {
-            console.error("[FakeDeafen] socket not found");
-            return;
-        }
-
-        originalSend = socket.send;
-        socket.send = function (op: number, data: any, ...args: any[]) {
-            if (op === 4 && enabled && data) {
-                if (Settings.store.fakeMute) data.self_mute = true;
-                if (Settings.store.fakeDeafen) data.self_deaf = true;
-            }
-            return originalSend.apply(this, [op, data, ...args]);
-        };
+        patchSocket();
+        FluxDispatcher.subscribe("CONNECTION_OPEN", patchSocket);
+        SettingsStore.addChangeListener("plugins.FakeDeafen.syncMute", onSyncMuteChanged);
         window.addEventListener("keydown", handleKeyDown);
     },
 
     stop() {
-        const wsModule = findByProps("getSocket");
-        if (wsModule) {
-            const socket = wsModule.getSocket();
-            if (socket && originalSend) {
-                socket.send = originalSend;
-            }
-        }
+        FluxDispatcher.unsubscribe("CONNECTION_OPEN", patchSocket);
+        SettingsStore.removeChangeListener("plugins.FakeDeafen.syncMute", onSyncMuteChanged);
+        unpatchSocket();
 
         if (enabled) {
             enabled = false;
