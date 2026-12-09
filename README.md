@@ -37,7 +37,7 @@ While active, the plugin patches the gateway socket (`voiceStateUpdate`, op 4) s
 
 ## Notes
 
-- The mic auto-mute option only activates when you are connected to a voice channel.
+- The mic auto-mute option works anywhere — it toggles your Discord mic mute even when you are not in a voice channel.
 - If you were already muted before enabling Fake Deafen, disabling it leaves you muted (it only unmutes the mute it applied itself).
 
 ## Credits

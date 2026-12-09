@@ -17,10 +17,6 @@ function getMediaEngineStore() {
     return findByProps("isDeaf", "isMute");
 }
 
-function getVoiceChannelId(): string | null {
-    return findByProps("getVoiceChannelId")?.getVoiceChannelId() ?? null;
-}
-
 function setLocalMute(mute: boolean) {
     const MediaEngineStore = getMediaEngineStore();
     if (!MediaEngineStore || MediaEngineStore.isMute() === mute) return;
@@ -96,7 +92,7 @@ function toggleEnabled() {
     if (enabled) {
         mutedByPlugin = false;
 
-        if (Settings.store.syncMute && getVoiceChannelId() != null && !getMediaEngineStore()?.isMute()) {
+        if (Settings.store.syncMute && !getMediaEngineStore()?.isMute()) {
             setLocalMute(true);
             mutedByPlugin = true;
         }
