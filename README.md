@@ -17,6 +17,12 @@ Based on [hyyven/Vencord-FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafe
 
 ## Install
 
+### One-click install (Windows)
+
+Double-click `install.bat`. It clones Vencord to `%USERPROFILE%\Vencord` if needed, copies this plugin into `src/userplugins/fakeDeafen`, installs dependencies, builds, closes Discord, injects Vencord, and restarts Discord. It needs Git and Node.js 18+; pnpm is enabled through corepack automatically. Use `-VencordDir <path>` if your Vencord checkout lives elsewhere.
+
+### Manual install
+
 1. Copy the `fakeDeafen` folder into `Vencord/src/userplugins/fakeDeafen`
 2. Run `pnpm install` (first time), then `pnpm build` and `pnpm inject`
 3. Restart Discord and enable **FakeDeafen** in Settings → Vencord → Plugins
