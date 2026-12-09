@@ -229,7 +229,7 @@ function fd_button(props: { nameplate?: any; }) {
 const plugin = definePlugin({
     name: "FakeDeafen",
     description: "Appear muted and deafened to others while still hearing voice. Optionally mutes your mic while active.",
-    authors: [{ name: "hyyven", id: 449282863582412850n }],
+    authors: [{ name: "achrafguemati", id: 1566179859367989291n }],
     settings: Settings,
 
     start() {

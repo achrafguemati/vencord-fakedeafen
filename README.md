@@ -2,7 +2,22 @@
 
 A Vencord userplugin that makes you appear muted and deafened to everyone else while you can still hear voice chat. Optionally mutes your real microphone while it is active.
 
-Based on [hyyven/Vencord-FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafen), with improvements.
+## Download
+
+[![Download ZIP](https://img.shields.io/badge/Download_ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafguemati/vencord-fakedeafen/archive/HEAD.zip)
+
+Click the button, extract the ZIP anywhere, then run `install.bat`.
+
+## How to run (Windows)
+
+1. Download and extract the ZIP.
+2. Double-click `install.bat`.
+3. Confirm when it asks to close Discord. It builds, injects Vencord, and restarts Discord.
+4. Enable **FakeDeafen** in **Settings → Vencord → Plugins**.
+
+Requirements: Windows, Git, Node.js 18+, Discord Desktop. pnpm is enabled automatically through corepack.
+
+Advanced: add `-NoInject` to skip injection, or `-VencordDir <path>` to use an existing Vencord checkout.
 
 ## Features
 
@@ -16,10 +31,6 @@ Based on [hyyven/Vencord-FakeDeafen](https://github.com/hyyven/Vencord-FakeDeafe
 - Toast notifications and tooltips for clear feedback
 
 ## Install
-
-### One-click install (Windows)
-
-Double-click `install.bat`. It clones Vencord to `%USERPROFILE%\Vencord` if needed, copies this plugin into `src/userplugins/fakeDeafen`, installs dependencies, builds, closes Discord, injects Vencord, and restarts Discord. It needs Git and Node.js 18+; pnpm is enabled through corepack automatically. Use `-VencordDir <path>` if your Vencord checkout lives elsewhere.
 
 ### Manual install
 
@@ -49,10 +60,6 @@ While active, the plugin patches the gateway socket (`voiceStateUpdate`, op 4) s
 - Changing "Mute my microphone while active" applies immediately, including from the settings modal.
 - If you were already muted before enabling Fake Deafen, disabling it leaves you muted (it only unmutes the mute it applied itself).
 
-## Credits
-
-Original plugin by [hyyven](https://github.com/hyyven). Improvements by [achrafguemati](https://github.com/achrafguemati).
-
 ## License
 
-The upstream project does not include a license file. This repository is a modified copy published with attribution for personal use; all rights remain with the original author.
+No license file is included in this repository. Use at your own risk.
