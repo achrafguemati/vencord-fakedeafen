@@ -4,15 +4,15 @@ A Vencord userplugin that makes you appear muted and deafened to everyone else w
 
 ## Download
 
-[![Download ZIP](https://img.shields.io/badge/Download_ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/achrafguemati/vencord-fakedeafen/archive/HEAD.zip)
+[![Download install.bat](https://img.shields.io/badge/Download-install.bat-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/achrafguemati/vencord-fakedeafen/releases/download/installer/install.bat)
 
-Click the button, extract the ZIP anywhere, then run `install.bat`.
+Click the button to download `install.bat`. You do not need to download a ZIP or extract anything.
 
 ## How to run (Windows)
 
-1. Download and extract the ZIP.
-2. Double-click `install.bat`.
-3. Confirm when it asks to close Discord. It builds, injects Vencord, and restarts Discord.
+1. Click **Download install.bat** above.
+2. Double-click the downloaded file. If Windows SmartScreen appears, choose **More info → Run anyway**.
+3. Confirm when it asks to close Discord. It downloads the plugin and Vencord if needed, builds, injects, and restarts Discord.
 4. Enable **FakeDeafen** in **Settings → Vencord → Plugins**.
 
 Requirements: Windows, Git, Node.js 18+, Discord Desktop. pnpm is enabled automatically through corepack.
